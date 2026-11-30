@@ -19,7 +19,10 @@
 (function(){var r=document.documentElement,t;try{t=localStorage.getItem('mt-theme')}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 r.setAttribute('data-theme',t);r.classList.add('js');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rm');})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rm');
+setTimeout(function(){r.classList.add('loaded')},1600);
+window.addEventListener('error',function(){r.classList.add('loaded');var a=document.querySelectorAll('.split,.fade,.reveal-img,.cat tbody tr,[data-count]');for(var i=0;i<a.length;i++)a[i].classList.add('in');});
+setTimeout(function(){var a=document.querySelectorAll('.hero .split,.hero .fade,.hero .reveal-img');for(var i=0;i<a.length;i++)a[i].classList.add('in');},2500);})();
 </script>
 <style>
 :root{
@@ -79,8 +82,8 @@ p{margin:0}
 .js:not(.rm) .grain{animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{background-position:0 0}20%{background-position:-40px 30px}40%{background-position:30px -50px}60%{background-position:-60px -20px}80%{background-position:50px 40px}100%{background-position:0 0}}
 .curtain{display:none}
-.js:not(.rm) .curtain{display:block;position:fixed;inset:0;z-index:130;background:var(--green);pointer-events:none;clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease-io) .2s}
-.loaded .curtain{clip-path:inset(0 0 100% 0)}
+.js:not(.rm) .curtain{display:block;position:fixed;inset:0;z-index:130;background:var(--green);pointer-events:none;clip-path:inset(0 0 0 0);animation:lift 1.1s var(--ease-io) .25s forwards}
+@keyframes lift{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav);background:var(--bg);border-bottom:1px solid var(--rule)}
 .nav .wrap{height:100%;display:flex;align-items:center;gap:28px}
