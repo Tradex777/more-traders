@@ -1,6 +1,6 @@
-# More Traders — Fresh Produce Exports
+# More Traders and Exporter
 
-Nashik grapes, pomegranates and onions for UAE, Malaysia and UK buyers.
+Fresh produce exports from Nashik: grapes, green chilli, onion, pomegranate, tomato.
 
 Live: https://tradex777.github.io/more-traders/
 
