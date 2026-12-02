@@ -241,7 +241,12 @@ p{margin:0}
 
 /* quality */
 .q-side{grid-column:1/6;position:sticky;top:calc(var(--nav) + 32px);align-self:start}
-.q-img{aspect-ratio:5/4;margin-top:36px}
+.q-frame{aspect-ratio:5/4;margin-top:36px}
+.q-frame .par img.q-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:opacity .9s cubic-bezier(.7,0,.2,1),clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.7,0,.2,1)}
+.q-frame .par img.q-img.on{opacity:1;clip-path:inset(0);transform:scale(1);z-index:1}
+.q-cap{position:absolute;left:12px;bottom:12px;z-index:2;margin:0;padding:4px 10px;font:400 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#F5F1E8;background:rgba(23,21,15,.62)}
+@media (prefers-reduced-motion:reduce){.q-frame .par img.q-img,.q-frame .par img.q-img.on{clip-path:none;transform:none;transition:opacity .5s linear}}
+@media (max-width:900px){.q-side{display:contents}.q-side>*{grid-column:1/-1}.q-frame{position:sticky;top:70px;z-index:3;aspect-ratio:16/9}}
 .q-bar{height:1px;background:var(--rule);margin-top:28px;position:relative}
 .q-bar i{position:absolute;inset:-1px 0;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .q-count{margin-top:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -475,7 +480,7 @@ details p{padding:0 0 26px;color:var(--muted);max-width:38em}
           <h2>How a lot is prepared.</h2>
           <div class="q-bar" aria-hidden="true"><i id="qbar"></i></div>
           <p class="q-count" id="qcount" aria-hidden="true">01 / 06</p>
-          <div class="q-img media reveal-img"><div class="par" data-par="0.08"><img src="packhouse.jpg" alt="Grapes being graded and packed in a packhouse" loading="lazy" /></div></div>
+          <div class="q-frame media reveal-img"><div class="par" data-par="0.08"><img class="q-img on" data-i="0" src="step-field.jpg" alt="A supervisor walking a vineyard row during field selection" /><img class="q-img" data-i="1" src="step-harvest.jpg" alt="A refractometer Brix check on grapes still on the vine" loading="lazy" /><img class="q-img" data-i="2" src="step-precool.jpg" alt="Tarped pallets in a forced-air pre-cooling tunnel" loading="lazy" /><img class="q-img" data-i="3" src="packhouse.jpg" alt="Grapes being graded and packed in a packhouse" loading="lazy" /><img class="q-img" data-i="4" src="step-cold.jpg" alt="Palletised cartons stacked in a cold room" loading="lazy" /><img class="q-img" data-i="5" src="step-stuffing.jpg" alt="A reefer container being loaded at dusk with export papers" loading="lazy" /></div><p class="q-cap" id="qcap" aria-live="polite">01 · Field selection</p></div>
         </div>
         <ol class="q-steps" id="qsteps">
           <li class="q-step on"><b>01</b><div><h3>Field selection</h3><p>Vineyards and farms are chosen by block, berry size and spray record before the season.</p></div></li>
@@ -725,8 +730,14 @@ details p{padding:0 0 26px;color:var(--muted);max-width:38em}
 
     var act = 0;
     steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * 0.55) act = i; });
-    steps.forEach(function (s, i) { s.classList.toggle("on", i === act); });
-    qcount.textContent = "0" + (act + 1) + " / 06";
+    if (act !== frame.act) {
+      frame.act = act;
+      steps.forEach(function (s, i) { s.classList.toggle("on", i === act); });
+      qcount.textContent = "0" + (act + 1) + " / 06";
+      $$(".q-img").forEach(function (im, i) { im.classList.toggle("on", i === act); });
+      var qcap = $("#qcap"), qh = steps[act] && steps[act].querySelector("h3");
+      if (qcap && qh) qcap.textContent = "0" + (act + 1) + " · " + qh.textContent;
+    }
     var qr = qsteps.getBoundingClientRect();
     qbar.style.transform = "scaleX(" + clamp((vh * 0.55 - qr.top) / (qr.height - vh * 0.3), 0, 1) + ")";
 
