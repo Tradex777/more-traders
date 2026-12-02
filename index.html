@@ -211,6 +211,33 @@ p{margin:0}
 .routes small{display:block;font-size:13px;color:rgba(239,232,218,.66)}
 .routes span{font-variant-numeric:tabular-nums;white-space:nowrap;color:#C9A54A}
 @media (max-width:900px){.map,.routes{grid-column:1/-1}.routes{margin-top:40px}}
+.map .route{transition:opacity .4s var(--ease),stroke-width .4s var(--ease)}
+.map.hl .route{opacity:.25}
+.map .route.on{opacity:1;stroke-width:2.5;filter:url(#glow)}
+.map .lane{fill:none;stroke:#C9A54A;stroke-width:1;stroke-dasharray:2 10;opacity:.5;animation:lane 1.6s linear infinite}
+@keyframes lane{to{stroke-dashoffset:-48}}
+.map .sonar{fill:none;stroke:#C9A54A;stroke-width:1;opacity:0;animation:sonar 3s var(--ease) infinite}
+.map .sonar:nth-of-type(2){animation-delay:1s}
+.map .sonar:nth-of-type(3){animation-delay:2s}
+@keyframes sonar{0%{r:6px;opacity:.6}100%{r:46px;opacity:0}}
+.map .ship{fill:#C9A54A;opacity:0}
+.map .port{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.routes{overflow:hidden}
+.routes li{position:relative;cursor:pointer}
+.routes li::before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:1px;background:#C9A54A;transform:scaleY(0);transform-origin:top;transition:transform .45s var(--ease)}
+.routes li.on::before{transform:scaleY(1)}
+.routes li{padding-left:0;transition:padding-left .45s var(--ease)}
+.routes li.on{padding-left:12px}
+.routes li.on::before{left:0}
+.js:not(.rm) .routes li{opacity:0;transform:translateX(24px);transition:opacity .8s var(--ease),transform .8s var(--ease),padding-left .45s var(--ease)}
+.js:not(.rm) .routes li.in{opacity:1;transform:none}
+.js:not(.rm) .routes li:nth-child(2){transition-delay:.08s}
+.js:not(.rm) .routes li:nth-child(3){transition-delay:.16s}
+.js:not(.rm) .routes li:nth-child(4){transition-delay:.24s}
+.js:not(.rm) .routes li:nth-child(5){transition-delay:.32s}
+.js:not(.rm) .routes li.in{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.map .lane,.map .sonar{animation:none}.map .sonar,.map .ship{display:none}.map .route,.routes li,.routes li::before{transition:none}.routes li{opacity:1;transform:none}}
+.rm .map .lane,.rm .map .sonar{animation:none}.rm .map .sonar,.rm .map .ship{display:none}
 
 /* quality */
 .q-side{grid-column:1/6;position:sticky;top:calc(var(--nav) + 32px);align-self:start}
@@ -410,13 +437,17 @@ details p{padding:0 0 26px;color:var(--muted);max-width:38em}
         <div class="map" id="map">
           <svg viewBox="0 0 1000 560" role="img" aria-label="Schematic map of reefer routes from Nhava Sheva to Oman, the UAE, Sri Lanka, Malaysia and the UK">
             <g class="grat"><path d="M0 80H1000M0 160H1000M0 240H1000M0 320H1000M0 400H1000M0 480H1000M100 0V560M200 0V560M300 0V560M400 0V560M500 0V560M600 0V560M700 0V560M800 0V560M900 0V560"/></g>
+            <defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="560"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
             <path class="route" d="M600 330 Q570 270 515 236"/>
             <path class="route" d="M600 330 Q530 250 452 210"/>
             <path class="route" d="M600 330 Q598 430 652 472"/>
             <path class="route" d="M600 330 Q700 530 880 470"/>
             <path class="route" d="M600 330 C470 370 400 270 330 232 S170 150 110 70"/>
+            <g class="lanes" aria-hidden="true"><path class="lane" d="M600 330 Q570 270 515 236"/><path class="lane" d="M600 330 Q530 250 452 210"/><path class="lane" d="M600 330 Q598 430 652 472"/><path class="lane" d="M600 330 Q700 530 880 470"/><path class="lane" d="M600 330 C470 370 400 270 330 232 S170 150 110 70"/></g>
             <g class="dots"><circle class="dot" r="4" cx="600" cy="330"/><circle class="dot" r="4" cx="600" cy="330"/><circle class="dot" r="4" cx="600" cy="330"/><circle class="dot" r="4" cx="600" cy="330"/><circle class="dot" r="4" cx="600" cy="330"/></g>
+            <circle class="sonar" cx="600" cy="330" r="6"/><circle class="sonar" cx="600" cy="330" r="6"/><circle class="sonar" cx="600" cy="330" r="6"/>
             <circle class="ring" cx="600" cy="330" r="13"/><circle class="origin" cx="600" cy="330" r="6"/>
+            <g class="ships" aria-hidden="true"><path class="ship" d="M-7 -1.5H3.5L7 0L3.5 1.5H-7Z M-4 -1.5V-4H0V-1.5Z"/><path class="ship" d="M-7 -1.5H3.5L7 0L3.5 1.5H-7Z M-4 -1.5V-4H0V-1.5Z"/><path class="ship" d="M-7 -1.5H3.5L7 0L3.5 1.5H-7Z M-4 -1.5V-4H0V-1.5Z"/><path class="ship" d="M-7 -1.5H3.5L7 0L3.5 1.5H-7Z M-4 -1.5V-4H0V-1.5Z"/><path class="ship" d="M-7 -1.5H3.5L7 0L3.5 1.5H-7Z M-4 -1.5V-4H0V-1.5Z"/></g>
             <text x="620" y="322">Nhava Sheva (JNPT)</text>
             <circle class="port" cx="515" cy="236" r="4"/><text x="528" y="240">Sohar / Muscat</text>
             <circle class="port" cx="452" cy="210" r="4"/><text x="350" y="196">Jebel Ali</text>
@@ -784,6 +815,90 @@ details p{padding:0 0 26px;color:var(--muted);max-width:38em}
   form.addEventListener("change", update);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   show(0); update();
+
+  /* shipping: highlight, list reveal, ships */
+  (function () {
+    var shipSec = $("#shipping"), items = $$(".routes li"), ports = $$("#map .port"), ships = $$("#map .ship");
+    if (!shipSec || !map) return;
+    function hl(i) {
+      map.classList.add("hl");
+      routes.forEach(function (p, k) { p.classList.toggle("on", k === i); });
+      items.forEach(function (li, k) { li.classList.toggle("on", k === i); });
+    }
+    function clear() {
+      map.classList.remove("hl");
+      routes.forEach(function (p) { p.classList.remove("on"); });
+      items.forEach(function (li) { li.classList.remove("on"); });
+    }
+    [items, ports].forEach(function (set) {
+      set.forEach(function (el, i) {
+        el.addEventListener("mouseenter", function () { hl(i); });
+        el.addEventListener("click", function () { hl(i); });
+        el.addEventListener("mouseleave", clear);
+      });
+    });
+
+    function countDays(li) {
+      var sp = li.querySelector("span");
+      if (!sp) return;
+      var orig = sp.textContent, t0 = null;
+      function f(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / 1100, 1), e = 1 - Math.pow(1 - p, 3);
+        sp.textContent = orig.replace(/\d+/g, function (n) { return Math.round(+n * e); });
+        if (p < 1) requestAnimationFrame(f); else sp.textContent = orig;
+      }
+      requestAnimationFrame(f);
+    }
+    var list = $(".routes");
+    if (RM || !("IntersectionObserver" in window)) {
+      items.forEach(function (li) { li.classList.add("in"); });
+    } else if (list) {
+      var lio = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        lio.disconnect();
+        items.forEach(function (li, i) {
+          li.style.transitionDelay = i * 80 + "ms";
+          li.classList.add("in");
+          setTimeout(function () { countDays(li); }, i * 80);
+          setTimeout(function () { li.style.transitionDelay = ""; }, 1000 + i * 80);
+        });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      lio.observe(list);
+    }
+
+    if (RM || !ships.length || !("IntersectionObserver" in window)) return;
+    var durs = [5000, 6000, 4000, 10000, 14000], last = ships.map(function () { return 0; });
+    var raf = 0, visible = false, start = 0;
+    function drawn(i) {
+      var vh = innerHeight, mr = map.getBoundingClientRect();
+      var mp = clamp((vh * 0.95 - mr.top) / (mr.height * 0.95), 0, 1);
+      return clamp(mp * 1.35 - i * 0.07, 0, 1);
+    }
+    function loop(now) {
+      if (!visible) { raf = 0; return; }
+      if (!start) start = now;
+      ships.forEach(function (s, i) {
+        var p = routes[i];
+        if (!p) return;
+        if (drawn(i) <= 0.98) { s.style.opacity = 0; last[i] = 0; return; }
+        var d = durs[i] || 8000, t = ((now - start) % d) / d;
+        if (t < last[i] && ports[i] && ports[i].animate) {
+          ports[i].animate([{ transform: "scale(1)" }, { transform: "scale(1.8)" }, { transform: "scale(1)" }], { duration: 600, easing: "ease-out" });
+        }
+        last[i] = t;
+        var L = lens[i], a = p.getPointAtLength(L * t), b = p.getPointAtLength(Math.min(L, L * t + 1)), c = p.getPointAtLength(Math.max(0, L * t - 1));
+        var ang = Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI;
+        s.setAttribute("transform", "translate(" + a.x.toFixed(2) + " " + a.y.toFixed(2) + ") rotate(" + ang.toFixed(1) + ")");
+        s.style.opacity = Math.max(0, Math.min(1, t / 0.08, (1 - t) / 0.08));
+      });
+      raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(shipSec);
+  })();
 })();
 </script>
 </body>
